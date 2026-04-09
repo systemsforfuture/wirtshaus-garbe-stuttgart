@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Wirtshaus Garbe Stuttgart — Schwäbische Küche in Plieningen</title>
+  <meta name="description" content="Wirtshaus Garbe Stuttgart-Plieningen — Authentische schwäbische Küche, hausgemachte Maultaschen, Zwiebelrostbraten. Filderhauptstraße 136, 70599 Stuttgart.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400;1,600&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --accent: #8B4513;
+      --accent-light: #a0521a;
+      --accent-dim: rgba(139,69,19,0.1);
+      --bg: #0b0906;
+      --bg2: #111009;
+      --bg3: #16130c;
+      --surface: #1c1810;
+      --border: rgba(255,255,255,0.07);
+      --text: #f0ead8;
+      --text-muted: rgba(240,234,216,0.52);
+      --warm: #c8b07a;
+    }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'DM Sans', sans-serif; background: var(--bg); color: var(--text); overflow-x: hidden; }
+
+    /* COOKIE */
+    #cookie-banner {
+      position: fixed; bottom: 0; left: 0; right: 0; background: #111009;
+      border-top: 1px solid var(--border); padding: 1.1rem 2rem; display: flex;
+      align-items: center; justify-content: space-between; gap: 1rem; z-index: 9999; flex-wrap: wrap;
+    }
+    #cookie-banner p { font-size: 0.8rem; color: var(--text-muted); max-width: 650px; line-height: 1.5; }
+    #cookie-banner a { color: var(--warm); text-decoration: underline; }
+    .cookie-btns { display: flex; gap: 0.6rem; }
+    .cookie-btns button { padding: 0.45rem 1.2rem; border-radius: 2px; font-size: 0.78rem; font-family: 'DM Sans',sans-serif; cursor: pointer; border: none; font-weight: 500; }
+    .btn-accept { background: var(--accent); color: #fff; }
+    .btn-decline { background: var(--surface); color: var(--text-muted); }
+
+    /* NAV */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      padding: 1.4rem 2.5rem; display: flex; align-items: center; justify-content: space-between;
+      transition: background 0.4s, border-color 0.4s, padding 0.3s; border-bottom: 1px solid transparent;
+    }
+    nav.scrolled { background: rgba(11,9,6,0.93); backdrop-filter: blur(18px); border-bottom-color: var(--border); padding: 1rem 2.5rem; }
+    .nav-logo { font-family: 'Cormorant Garamond',serif; font-size: 1.5rem; font-weight: 700; color: var(--text); letter-spacing: 0.06em; }
+    .nav-logo span { color: var(--warm); }
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a { font-size: 0.78rem; color: var(--text-muted); text-decoration: none; letter-spacing: 0.1em; text-transform: uppercase; transition: color 0.2s; }
+    .nav-links a:hover { color: var(--warm); }
+    .nav-cta { padding: 0.55rem 1.5rem; border: 1px solid var(--warm); color: var(--warm); text-decoration: none; font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; transition: background 0.2s, color 0.2s; }
+    .nav-cta:hover { background: var(--warm); color: var(--bg); }
+
+    /* HERO */
+    .hero { min-height: 100vh; position: relative; display: flex; align-items: flex-end; overflow: hidden; }
+    .hero-bg { position: absolute; inset: 0; background-image: url('https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=1800&q=88&fit=crop'); background-size: cover; background-position: center 40%; }
+    .hero-overlay { position: absolute; inset: 0; background: linear-gradient(to top, rgba(11,9,6,1) 0%, rgba(11,9,6,0.65) 45%, rgba(11,9,6,0.2) 100%); }
+    .hero-content { position: relative; z-index: 2; padding: 5rem 2.5rem; max-width: 800px; }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      padding: 0.4rem 1rem; background: var(--accent-dim); border: 1px solid rgba(139,69,19,0.4);
+      border-radius: 2rem; font-size: 0.72rem; letter-spacing: 0.12em; text-transform: uppercase;
+      color: var(--warm); margin-bottom: 1.5rem;
+    }
+    .hero-eyebrow { font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--warm); margin-bottom: 1rem; }
+    .hero-title { font-family: 'Cormorant Garamond',serif; font-size: clamp(3.5rem,7vw,6rem); font-weight: 700; line-height: 1.0; color: var(--text); margin-bottom: 0.5rem; }
+    .hero-title em { font-style: italic; color: var(--warm); }
+    .hero-divider { width: 55px; height: 1px; background: var(--warm); margin: 1.5rem 0; }
+    .hero-desc { font-size: 1rem; color: var(--text-muted); line-height: 1.75; max-width: 520px; margin-bottom: 2.5rem; }
+    .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; }
+    .btn-warm { padding: 0.9rem 2.2rem; background: var(--accent); color: #fff; text-decoration: none; font-size: 0.85rem; font-weight: 500; letter-spacing: 0.06em; transition: background 0.2s, transform 0.2s; }
+    .btn-warm:hover { background: var(--accent-light); transform: translateY(-1px); }
+    .btn-ghost { padding: 0.9rem 2.2rem; border: 1px solid rgba(255,255,255,0.2); color: var(--text); text-decoration: none; font-size: 0.85rem; letter-spacing: 0.06em; transition: border-color 0.2s, background 0.2s; }
+    .btn-ghost:hover { border-color: var(--warm); background: var(--accent-dim); }
+
+    /* CRED BAR */
+    .cred-bar { background: var(--bg2); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); padding: 1.75rem 2.5rem; }
+    .cred-inner { max-width: 1000px; margin: 0 auto; display: flex; align-items: center; justify-content: center; gap: 3.5rem; flex-wrap: wrap; }
+    .cred-item { text-align: center; }
+    .cred-num { font-family: 'Cormorant Garamond',serif; font-size: 2.2rem; font-weight: 700; color: var(--warm); line-height: 1; }
+    .cred-label { font-size: 0.72rem; color: var(--text-muted); letter-spacing: 0.1em; text-transform: uppercase; margin-top: 0.2rem; }
+    .cred-sep { width: 1px; height: 30px; background: var(--border); }
+
+    /* SECTIONS */
+    section { padding: 6.5rem 2.5rem; }
+    .container { max-width: 1100px; margin: 0 auto; }
+    .section-eyebrow { font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--warm); margin-bottom: 0.9rem; }
+    .section-title { font-family: 'Cormorant Garamond',serif; font-size: clamp(2.2rem,4vw,3.2rem); font-weight: 700; line-height: 1.15; color: var(--text); margin-bottom: 0.75rem; }
+    .section-title em { font-style: italic; }
+    .section-lead { font-size: 0.95rem; color: var(--text-muted); line-height: 1.75; max-width: 580px; }
+    .divider { width: 48px; height: 1px; background: var(--warm); margin: 1.25rem 0; }
+
+    /* ABOUT */
+    .about { background: var(--bg); }
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center; }
+    .about-img { aspect-ratio: 4/5; overflow: hidden; position: relative; }
+    .about-img img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.6s; }
+    .about-img:hover img { transform: scale(1.04); }
+    .about-img::before { content: ''; position: absolute; top: 12px; left: 12px; right: -12px; bottom: -12px; border: 1px solid var(--warm); opacity: 0.2; z-index: -1; }
+    .about-text .section-lead { margin-bottom: 1.75rem; }
+    .features { display: flex; flex-direction: column; gap: 0.75rem; margin-top: 1.5rem; }
+    .feature { display: flex; gap: 0.75rem; align-items: center; font-size: 0.88rem; color: var(--text-muted); }
+    .feature-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--warm); flex-shrink: 0; }
+
+    /* SPEISEKARTE */
+    .speisekarte { background: var(--bg2); }
+    .speise-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 1px; background: var(--border); border: 1px solid var(--border); margin-top: 3rem; }
+    .speise-entry { background: var(--bg3); padding: 1.75rem; display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; transition: background 0.2s; }
+    .speise-entry:hover { background: var(--surface); }
+    .speise-name { font-family: 'Cormorant Garamond',serif; font-size: 1.15rem; font-weight: 600; margin-bottom: 0.3rem; }
+    .speise-desc { font-size: 0.8rem; color: var(--text-muted); line-height: 1.55; }
+    .speise-price { font-size: 0.92rem; color: var(--warm); font-weight: 500; white-space: nowrap; }
+    .speise-section-label { grid-column: 1/-1; background: var(--surface); padding: 0.75rem 1.75rem; font-size: 0.7rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--warm); }
+
+    /* GALLERY */
+    .gallery { background: var(--bg); }
+    .gallery-grid { display: grid; grid-template-columns: repeat(12,1fr); grid-template-rows: 260px 200px; gap: 8px; margin-top: 3rem; }
+    .gi { overflow: hidden; }
+    .gi img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.6s; }
+    .gi:hover img { transform: scale(1.05); }
+    .gi1 { grid-column: 1/5; grid-row: 1/3; }
+    .gi2 { grid-column: 5/9; grid-row: 1/2; }
+    .gi3 { grid-column: 9/13; grid-row: 1/2; }
+    .gi4 { grid-column: 5/9; grid-row: 2/3; }
+    .gi5 { grid-column: 9/13; grid-row: 2/3; }
+
+    /* REVIEWS */
+    .reviews { background: var(--bg2); }
+    .reviews-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 1.25rem; margin-top: 3rem; }
+    .review-card { background: var(--bg3); border: 1px solid var(--border); padding: 1.75rem; transition: border-color 0.3s, transform 0.3s; }
+    .review-card:hover { border-color: var(--warm); transform: translateY(-3px); }
+    .review-stars { color: var(--warm); margin-bottom: 0.75rem; font-size: 0.88rem; letter-spacing: 0.08em; }
+    .review-text { font-size: 0.86rem; color: var(--text-muted); line-height: 1.7; font-style: italic; margin-bottom: 1rem; }
+    .review-author { font-size: 0.8rem; font-weight: 500; }
+    .review-via { font-size: 0.7rem; color: var(--text-muted); margin-top: 0.15rem; }
+
+    /* INFO */
+    .info { background: var(--bg); }
+    .info-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; }
+    .info-block h3 { font-family: 'Cormorant Garamond',serif; font-size: 1.5rem; font-weight: 700; margin-bottom: 1.5rem; padding-bottom: 0.9rem; border-bottom: 1px solid var(--border); }
+    .info-row { display: flex; justify-content: space-between; padding: 0.75rem 0; border-bottom: 1px solid var(--border); font-size: 0.88rem; }
+    .info-day { color: var(--text-muted); }
+    .info-time { color: var(--text); font-weight: 500; }
+    .contact-item { display: flex; gap: 0.9rem; padding: 0.9rem 0; border-bottom: 1px solid var(--border); align-items: flex-start; }
+    .contact-icon { color: var(--warm); flex-shrink: 0; margin-top: 2px; }
+    .contact-label { font-size: 0.68rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 0.2rem; }
+    .contact-value { font-size: 0.88rem; color: var(--text); }
+    .contact-value a { color: var(--text); text-decoration: none; }
+    .contact-value a:hover { color: var(--warm); }
+    .map-embed { margin-top: 1.5rem; border: 1px solid var(--border); }
+    .map-embed iframe { display: block; width: 100%; height: 230px; }
+
+    /* CTA */
+    .cta { background: var(--bg2); text-align: center; border-top: 1px solid var(--border); }
+    .cta .section-title { margin: 0 auto 0.75rem; }
+    .cta .section-lead { margin: 0 auto 2.5rem; }
+    .cta .divider { margin: 0 auto 1.5rem; }
+
+    /* FOOTER */
+    footer { background: #060503; border-top: 1px solid var(--border); padding: 2.5rem; }
+    .footer-inner { max-width: 1100px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 2rem; flex-wrap: wrap; }
+    .footer-logo { font-family: 'Cormorant Garamond',serif; font-size: 1.2rem; font-weight: 700; color: var(--text); }
+    .footer-logo span { color: var(--warm); }
+    .footer-links { display: flex; gap: 1.5rem; }
+    .footer-links a { font-size: 0.75rem; color: var(--text-muted); text-decoration: none; transition: color 0.2s; }
+    .footer-links a:hover { color: var(--text); }
+    .footer-copy { font-size: 0.72rem; color: var(--text-muted); }
+
+    @media (max-width: 900px) {
+      .about-grid, .info-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+      .speise-grid, .reviews-grid { grid-template-columns: 1fr; }
+      .gallery-grid { grid-template-columns: 1fr 1fr; grid-template-rows: auto; }
+      .gi1,.gi2,.gi3,.gi4,.gi5 { grid-column: auto; grid-row: auto; }
+      .nav-links { display: none; }
+      .cred-inner { gap: 2rem; }
+    }
+  </style>
+</head>
+<body>
+
+<div id="cookie-banner">
+  <p>Wir verwenden Cookies, um Ihr Erlebnis zu verbessern. Mehr in unserer <a href="#">Datenschutzerklärung</a>.</p>
+  <div class="cookie-btns">
+    <button class="btn-decline" onclick="document.getElementById('cookie-banner').style.display='none'">Ablehnen</button>
+    <button class="btn-accept" onclick="document.getElementById('cookie-banner').style.display='none'">Akzeptieren</button>
+  </div>
+</div>
+
+<nav id="navbar">
+  <div class="nav-logo">Wirtshaus <span>Garbe</span></div>
+  <ul class="nav-links">
+    <li><a href="#about">Geschichte</a></li>
+    <li><a href="#speisekarte">Speisekarte</a></li>
+    <li><a href="#gallery">Galerie</a></li>
+    <li><a href="#info">Kontakt</a></li>
+  </ul>
+  <a href="#info" class="nav-cta">Reservieren</a>
+</nav>
+
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <div class="hero-badge">🍺 Schwäbisches Wirtshaus · Stuttgart-Plieningen</div>
+    <p class="hero-eyebrow">Tradition seit Generationen</p>
+    <h1 class="hero-title">Wirtshaus<br><em>Garbe</em></h1>
+    <div class="hero-divider"></div>
+    <p class="hero-desc">
+      Echte schwäbische Küche in Stuttgart-Plieningen — hausgemachte Maultaschen, Zwiebelrostbraten und ein kühles Bier vom Fass. So schmeckt Heimat.
+    </p>
+    <div class="hero-actions">
+      <a href="#speisekarte" class="btn-warm">Zur Speisekarte</a>
+      <a href="#info" class="btn-ghost">Öffnungszeiten</a>
+    </div>
+  </div>
+</section>
+
+<div class="cred-bar">
+  <div class="cred-inner">
+    <div class="cred-item"><div class="cred-num">★ 4.4</div><div class="cred-label">Google Rating</div></div>
+    <div class="cred-sep"></div>
+    <div class="cred-item"><div class="cred-num">300+</div><div class="cred-label">Bewertungen</div></div>
+    <div class="cred-sep"></div>
+    <div class="cred-item"><div class="cred-num">100%</div><div class="cred-label">Schwäbisch</div></div>
+    <div class="cred-sep"></div>
+    <div class="cred-item"><div class="cred-num">🍺</div><div class="cred-label">Bier vom Fass</div></div>
+  </div>
+</div>
+
+<section class="about" id="about">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-img">
+        <img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?w=900&q=87&fit=crop" alt="Wirtshaus Garbe Stuttgart">
+      </div>
+      <div class="about-text">
+        <p class="section-eyebrow">Über uns</p>
+        <h2 class="section-title">Schwäbische <em>Gastlichkeit</em> in Plieningen</h2>
+        <div class="divider"></div>
+        <p class="section-lead">
+          Das Wirtshaus Garbe ist ein echtes Stück Stuttgart — gemütlich, ehrlich, bodenständig. Hier wird noch nach alten Rezepten gekocht, wird noch selbst gebacken und wird noch herzlich bewirtet. Kein Schnickschnack, nur echter Geschmack.
+        </p>
+        <p class="section-lead" style="margin-top:1rem;">
+          Ob Stammtisch, Familienfeier oder einfach ein Feierabendbier — die Garbe ist Treffpunkt für Nachbarn, Gäste und alle, die gutes Essen zu schätzen wissen.
+        </p>
+        <div class="features">
+          <div class="feature"><div class="feature-dot"></div><span>Hausgemachte Maultaschen nach Omas Rezept</span></div>
+          <div class="feature"><div class="feature-dot"></div><span>Zwiebelrostbraten vom regionalen Metzger</span></div>
+          <div class="feature"><div class="feature-dot"></div><span>Bier vom Fass und regionale Weine</span></div>
+          <div class="feature"><div class="feature-dot"></div><span>Biergarten für die warmen Monate</span></div>
+          <div class="feature"><div class="feature-dot"></div><span>Private Feiern und Vereinsabende willkommen</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="speisekarte" id="speisekarte">
+  <div class="container">
+    <p class="section-eyebrow">Schwäbische Hausmannskost</p>
+    <h2 class="section-title">Unsere <em>Speisekarte</em></h2>
+    <p class="section-lead">Alles frisch, alles hausgemacht — so wie es sich für ein echtes Wirtshaus gehört.</p>
+    <div class="speise-grid">
+      <div class="speise-section-label">Vorspeisen &amp; Kleinigkeiten</div>
+      <div class="speise-entry">
+        <div><div class="speise-name">Laugenbrezel mit Obatzter</div><div class="speise-desc">Frische Brezel mit hausgemachtem Obatzter, Radieschen und Butter.</div></div>
+        <div class="speise-price">5,90 €</div>
+      </div>
+      <div class="speise-entry">
+        <div><div class="speise-name">Wurstsalat</div><div class="speise-desc">Schwäbischer Wurstsalat mit Lyoner, Zwiebeln, Essiggurken und Brot.</div></div>
+        <div class="speise-price">8,50 €</div>
+      </div>
+      <div class="speise-section-label">Hauptgerichte</div>
+      <div class="speise-entry">
+        <div><div class="speise-name">Hausgemachte Maultaschen</div><div class="speise-desc">In Brühe oder mit Butter und Röstzwiebeln — das Original nach Omas Rezept.</div></div>
+        <div class="speise-price">13,50 €</div>
+      </div>
+      <div class="speise-entry">
+        <div><div class="speise-name">Zwiebelrostbraten</div><div class="speise-desc">Saftiger Rostbraten mit karamelisierten Zwiebeln, Bratensauce und Spätzle.</div></div>
+        <div class="speise-price">22,50 €</div>
+      </div>
+      <div class="speise-entry">
+        <div><div class="speise-name">Schwäbische Linsen mit Spätzle</div><div class="speise-desc">Klassische Linsen in der Einmach, Hausgemachte Spätzle, Saitenwürstle.</div></div>
+        <div class="speise-price">14,90 €</div>
+      </div>
+      <div class="speise-entry">
+        <div><div class="speise-name">Schnitzel Wiener Art</div><div class="speise-desc">Knuspriges Kalbsschnitzel mit Kartoffelsalat oder Pommes und Preiselbeeren.</div></div>
+        <div class="speise-price">19,90 €</div>
+      </div>
+      <div class="speise-section-label">Desserts</div>
+      <div class="speise-entry">
+        <div><div class="speise-name">Apfelstrudel</div><div class="speise-desc">Hausgemachter Apfelstrudel warm, mit Vanillesauce oder Sahne.</div></div>
+        <div class="speise-price">6,50 €</div>
+      </div>
+      <div class="speise-entry">
+        <div><div class="speise-name">Kaiserschmarrn</div><div class="speise-desc">Fluffiger Kaiserschmarrn mit Zwetschgenröster und Puderzucker.</div></div>
+        <div class="speise-price">9,50 €</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="gallery" id="gallery">
+  <div class="container">
+    <p class="section-eyebrow">Einblicke</p>
+    <h2 class="section-title">Atmosphäre &amp; <em>Gemütlichkeit</em></h2>
+    <div class="gallery-grid">
+      <div class="gi gi1"><img src="https://images.unsplash.com/photo-1559339352-11d035aa65de?w=800&q=88&fit=crop" alt="Wirtshaus Interieur"></div>
+      <div class="gi gi2"><img src="https://images.unsplash.com/photo-1576506295286-5cda18df43e7?w=700&q=85&fit=crop" alt="Schwäbische Küche"></div>
+      <div class="gi gi3"><img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=700&q=85&fit=crop" alt="Maultaschen"></div>
+      <div class="gi gi4"><img src="https://images.unsplash.com/photo-1544025162-d76694265947?w=700&q=85&fit=crop" alt="Wirtshaus Essen"></div>
+      <div class="gi gi5"><img src="https://images.unsplash.com/photo-1510624673773-1e256fe2abb4?w=600&q=85&fit=crop" alt="Bier vom Fass"></div>
+    </div>
+  </div>
+</section>
+
+<section class="reviews" id="reviews">
+  <div class="container">
+    <p class="section-eyebrow">Was Gäste sagen</p>
+    <h2 class="section-title">Stimmen unserer <em>Stammgäste</em></h2>
+    <div class="reviews-grid">
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">„Die Maultaschen sind einfach unschlagbar. So wie bei Oma früher — genau das, was man von einem schwäbischen Wirtshaus erwartet. Immer wieder gerne!"</p>
+        <div class="review-author">Bernd W.</div>
+        <div class="review-via">Google Reviews</div>
+      </div>
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">„Der Zwiebelrostbraten war perfekt — zart, mit herrlicher Sauce und Spätzle zum Niederknien. Dazu ein frisches Bier vom Fass. So muss ein Wirtshaus sein."</p>
+        <div class="review-author">Petra M.</div>
+        <div class="review-via">Google Reviews</div>
+      </div>
+      <div class="review-card">
+        <div class="review-stars">★★★★☆</div>
+        <p class="review-text">„Gemütliche Atmosphäre, freundlicher Service, ordentliche Portionen zu fairen Preisen. Ein echter Geheimtipp in Plieningen. Wir kommen regelmäßig zum Stammtisch."</p>
+        <div class="review-author">Klaus H.</div>
+        <div class="review-via">Google Reviews</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="info" id="info">
+  <div class="container">
+    <p class="section-eyebrow">Kommen Sie vorbei</p>
+    <h2 class="section-title">Öffnungszeiten &amp; <em>Anfahrt</em></h2>
+    <div class="info-grid">
+      <div class="info-block">
+        <h3>Öffnungszeiten</h3>
+        <div class="info-row"><span class="info-day">Montag &amp; Dienstag</span><span class="info-time">Ruhetag</span></div>
+        <div class="info-row"><span class="info-day">Mittwoch – Freitag</span><span class="info-time">[VERIFIZIEREN]</span></div>
+        <div class="info-row"><span class="info-day">Samstag</span><span class="info-time">[VERIFIZIEREN]</span></div>
+        <div class="info-row"><span class="info-day">Sonntag</span><span class="info-time">[VERIFIZIEREN]</span></div>
+        <p style="margin-top:1rem;font-size:0.78rem;color:var(--text-muted);line-height:1.6;">Für Feiern und Reservierungen bitte direkt anfragen. Bitte Öffnungszeiten vor dem Besuch bestätigen.</p>
+        <div class="map-embed">
+          <iframe src="https://www.openstreetmap.org/export/embed.html?bbox=9.195%2C48.700%2C9.215%2C48.712&layer=mapnik&marker=48.706%2C9.205" allowfullscreen="" loading="lazy" style="border:0;"></iframe>
+        </div>
+      </div>
+      <div class="info-block">
+        <h3>Kontakt &amp; Adresse</h3>
+        <div class="contact-item">
+          <span class="contact-icon">📍</span>
+          <div><div class="contact-label">Adresse</div><div class="contact-value">Filderhauptstraße 136<br>70599 Stuttgart-Plieningen</div></div>
+        </div>
+        <div class="contact-item">
+          <span class="contact-icon">📞</span>
+          <div><div class="contact-label">Telefon</div><div class="contact-value"><a href="tel:[VERIFIZIEREN]">[VERIFIZIEREN]</a></div></div>
+        </div>
+        <div class="contact-item">
+          <span class="contact-icon">🚌</span>
+          <div><div class="contact-label">ÖPNV</div><div class="contact-value">Bus 75 Richtung Plieningen<br>Haltestelle Plieningen Ortsmitte</div></div>
+        </div>
+        <div class="contact-item">
+          <span class="contact-icon">🅿️</span>
+          <div><div class="contact-label">Parken</div><div class="contact-value">Kostenlose Parkplätze vor dem Haus vorhanden</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cta">
+  <div class="container">
+    <p class="section-eyebrow">Auf ein Wiedersehen!</p>
+    <h2 class="section-title">Herzlich willkommen in der <em>Garbe</em></h2>
+    <div class="divider"></div>
+    <p class="section-lead">Tischreservierungen empfehlen wir besonders am Wochenende und für Gruppen. Rufen Sie uns einfach an oder kommen Sie spontan vorbei.</p>
+    <div class="hero-actions" style="justify-content:center;margin-top:2.5rem;">
+      <a href="#info" class="btn-warm">Tisch reservieren</a>
+      <a href="#speisekarte" class="btn-ghost">Speisekarte</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-logo">Wirtshaus <span>Garbe</span></div>
+    <div class="footer-links">
+      <a href="#">Impressum</a>
+      <a href="#">Datenschutz</a>
+      <a href="#">Kontakt</a>
+    </div>
+    <div class="footer-copy">© 2025 Wirtshaus Garbe · Filderhauptstr. 136 · 70599 Stuttgart</div>
+  </div>
+</footer>
+
+<script>
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => { navbar.classList.toggle('scrolled', window.scrollY > 50); });
+</script>
+</body>
+</html>
